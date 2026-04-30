@@ -39,3 +39,4 @@ airflow/plugins/
 # Misc
 *.tmp
 .cache/
+postgres/.data/
