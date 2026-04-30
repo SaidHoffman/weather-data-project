@@ -1,0 +1,15 @@
+sources:
+  - name: weather_data
+    database: weather_data_db
+    schema: dev
+    tables:
+      - name: raw_weather_data
+        columns:
+          - name: id
+          - name: city
+          - name: temperature
+          - name: weather_description
+          - name: wind_speed
+          - name: time
+          - name: inserted_at
+          - name: utc_offset
