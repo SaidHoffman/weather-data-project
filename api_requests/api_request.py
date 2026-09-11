@@ -1,13 +1,19 @@
+import os
+
 import requests
 
-api_key = "ce6e73d5566dae6a50d46d660900949e"
-api_url = f"http://api.weatherstack.com/current?access_key={api_key}&query=New York"
+# La API key se lee de una variable de entorno (ver .env.example); nunca se sube al repo.
+api_key = os.getenv("WEATHERSTACK_API_KEY")
+api_url = "http://api.weatherstack.com/current"
+params = {"access_key": api_key, "query": "New York"}
 
 
 def fetch_weather_data():
     print("Fetching weather data from API...")
+    if not api_key:
+        raise RuntimeError("Falta la variable de entorno WEATHERSTACK_API_KEY (ver .env.example)")
     try:
-        response = requests.get(api_url)
+        response = requests.get(api_url, params=params)
         response.raise_for_status()
         print("API Response successful!")
         return response.json() 
